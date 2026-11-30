@@ -123,7 +123,7 @@
             return (
                 booking.service === newBooking.service &&
                 booking.date === newBooking.date &&
-                booking.time === newBooking.time &&
+                booking.time !== newBooking.time &&
                 ACTIVE_STATUSES.includes(booking.status)
             );
         });
