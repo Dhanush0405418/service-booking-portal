@@ -14,9 +14,6 @@ jobs:
       - name: Get the code
         uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
-
       - name: terraform-setup
         uses: hashicorp/setup-terraform@v1
 
@@ -49,9 +46,6 @@ jobs:
     steps:
       - name: Get the code
         uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
 
       - name: terraform-setup
         uses: hashicorp/setup-terraform@v1
