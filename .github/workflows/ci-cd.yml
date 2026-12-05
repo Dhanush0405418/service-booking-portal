@@ -3,9 +3,9 @@ name: CI Pipeline
 
 on:
   push:
-    branches: ["main", "feature/**"]
+    branches: ["newbranch", "feature/**"]
   pull_request:
-    branches: ["main"]
+    branches: ["newbranch"]
 
 jobs:
   test:
@@ -16,8 +16,63 @@ jobs:
 
       - name: Setup Node
         uses: actions/setup-node@v4
+
+      - name: terraform-setup
+        uses: hashicorp/setup-terraform@v1
+
+      - name: Configure aws Credentials
+        uses: aws-actions/configure-aws-credentials@v6
         with:
+          aws-access-key-id: ${{secrets.AWS_ACCESS_KEY_ID}}
+          aws-secret-access-key: ${{secrets.AWS_SECRET_ACCESS_KEY}}
+          aws-region: ap-south-1
           node-version: 20
 
       - name: Run automated tests
         run: npm test
+      - name: Terraform initialization code
+        run: terraform init
+      - name: Terraform validates
+        run: terraform validate
+      - name: Terraform Formatting
+        run: terraform fmt --check
+      - name: Terraform Plan
+        run: terraform plan
+      - name: Teraform codeScan with tfsec
+        uses: aquasecurity/tfsec-action@v1.0.0
+
+
+name: terraform CD
+on:
+ push:
+   branches: ["newbranch"]
+
+jobs:
+  terraform_apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+
+      - name: terraform-setup
+        uses: hashicorp/setup-terraform@v1
+
+      - name: Configure aws Credentials
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          aws-access-key-id: ${{secrets.AWS_ACCESS_KEY_ID}}
+          aws-secret-access-key: ${{secrets.AWS_SECRET_ACCESS_KEY}}
+          aws-region: ap-south-1
+          node-version: 20
+
+      - name: Run automated tests
+        run: npm test
+
+      - name: Terraform initialization code
+        run: terraform init
+      
+      - name: Teraform Apply
+        uses: terraform apply -auto -approve
