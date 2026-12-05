@@ -6,65 +6,44 @@ on:
     branches: ["newbranch", "feature/**"]
   pull_request:
     branches: ["newbranch"]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
 
 jobs:
-  test:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - name: Get the code
+      - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: terraform-setup
-        uses: hashicorp/setup-terraform@v1
-
-      - name: Configure aws Credentials
-        uses: aws-actions/configure-aws-credentials@v6
-        with:
-          aws-region: ap-south-1
-          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
-          audience: sts.amazonaws.com
 
       - name: Run automated tests
         run: npm test
 
-      - name: Terraform initialization code
-        run: terraform init
-      - name: Terraform validates
-        run: terraform validate
-      - name: Terraform Formatting
-        run: terraform fmt --check
-      - name: Terraform Plan
-        run: terraform plan
-      - name: Teraform codeScan with tfsec
-        uses: aquasecurity/tfsec-action@v1.0.0
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      
 
 
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/newbranch'
+    needs: build
     runs-on: ubuntu-latest
-    permissions:
-        id-token: write
-        contents: read
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Get the code
-        uses: actions/checkout@v4
-
-      - name: terraform-setup
-        uses: hashicorp/setup-terraform@v1
-
-      - name: Configure aws Credentials
-        uses: aws-actions/configure-aws-credentials@v6
-        with:
-          aws-region: ap-south-1
-          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
-          audience: sts.amazonaws.com
-
-      - name: Run automated tests
-        run: npm test
-
-      - name: Terraform initialization code
-        run: terraform init
-      
-      - name: Teraform Apply
-        working-directory: terraform
-        run: terraform apply -auto-approve
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
