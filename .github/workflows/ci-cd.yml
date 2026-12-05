@@ -30,6 +30,7 @@ jobs:
 
       - name: Run automated tests
         run: npm test
+
       - name: Terraform initialization code
         run: terraform init
       - name: Terraform validates
