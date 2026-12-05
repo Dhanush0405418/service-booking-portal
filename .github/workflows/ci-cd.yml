@@ -43,13 +43,8 @@ jobs:
         uses: aquasecurity/tfsec-action@v1.0.0
 
 
-name: terraform CD
-on:
- push:
-   branches: ["newbranch"]
-
-jobs:
-  terraform_apply:
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/newbranch'
     runs-on: ubuntu-latest
     steps:
       - name: Get the code
