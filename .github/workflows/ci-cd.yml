@@ -61,7 +61,7 @@ jobs:
             sudo chown -R "$USER:$USER" /opt/app
             cd /opt/app
             if [ ! -d .git ]; then
-                git clone -b newbranch https://github.com/${{ github.repository }}.git .
+                git clone -b newbranch https://github.com/Dhanush0405418/service-booking-portal.git
             else
                git fetch origin newbranch
                git checkout newbranch
