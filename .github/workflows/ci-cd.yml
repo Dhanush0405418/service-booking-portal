@@ -3,9 +3,9 @@ name: CI Pipeline
 
 on:
   push:
-    branches: ["main", "feature/**"]
+    branches: ["newbranch", "feature/**"]
   pull_request:
-    branches: ["main"]
+    branches: ["newbranch"]
 permissions:
   contents: read
   pages: write
