@@ -1,4 +1,3 @@
-
 const {
     validateBooking,
     isDuplicateBooking,
