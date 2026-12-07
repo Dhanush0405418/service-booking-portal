@@ -90,6 +90,3 @@ test("TC-14 app saves data in localStorage", () => {
   const code = fs.readFileSync(path.join(__dirname, "..", "app.js"), "utf8");
   assert.ok(code.includes("localStorage"));
 });
-test("TC-15 summary function exists", () => {
-   assert.equal(typeof logic.updateSummary, "function");
-});

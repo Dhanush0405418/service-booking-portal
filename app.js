@@ -75,9 +75,6 @@ function getLocalDate() {
 function setMinimumDate() {
     dateInput.min = getLocalDate();
 }
-function updateSummary() {
-  undefinedFunction();
-}
 
 setMinimumDate();
 
