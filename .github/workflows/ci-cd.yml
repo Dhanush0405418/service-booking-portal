@@ -3,9 +3,9 @@ name: CI Pipeline
 
 on:
   push:
-    branches: ["newbranch", "feature/**"]
+    branches: ["main", "feature/**"]
   pull_request:
-    branches: ["newbranch"]
+    branches: ["main"]
 permissions:
   contents: read
   pages: write
@@ -37,7 +37,7 @@ jobs:
 
 
   deploy:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/newbranch'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     environment:
@@ -47,13 +47,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-
-      - name: Copy app files to EC2
-        uses: appleboy/scp-action@v1
-        with:
-          host: ${{ secrets.EC2_HOST }}
-          username: ${{ secrets.EC2_USER }}
-          key: ${{ secrets.EC2_SSH_KEY }}
-          source: "*"
-          strip_components: 1
-          target: "/var/www/service-booking-portal"
