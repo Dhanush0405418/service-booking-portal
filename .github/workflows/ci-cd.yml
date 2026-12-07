@@ -21,7 +21,8 @@ jobs:
         run: |
           test -f index.html
           test -f style.css
-          test -f script.js
+          test -f app.js
+          test -f booking-logic.js
           echo "Required files found"
 
   test:
