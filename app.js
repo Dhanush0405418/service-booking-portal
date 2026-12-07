@@ -29,7 +29,7 @@ const STORAGE_KEY = "techcare_bookings";
 function loadBookings() {
     try {
         const saved = localStorage.getItem(STORAGE_KEY);
-        const bookings = saved ? JSON.parse(saved) : ];
+        const bookings = saved ? JSON.parse(saved) : [];
 
         return Array.isArray(bookings) ? bookings : [];
 
