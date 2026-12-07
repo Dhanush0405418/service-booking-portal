@@ -1,23 +1,58 @@
-
-name: CI Pipeline
+name: Service Booking Portal CI/CD
 
 on:
   push:
-    branches: ["main", "feature/**"]
+    branches:
+      - main
+      - feature/**
   pull_request:
-    branches: ["main"]
+    branches:
+      - main
 
 jobs:
-  test:
+
+  verify-project:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Get the code
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
+      - name: Verify Files
+        run: |
+          test -f index.html
+          test -f style.css
+          test -f script.js
+          echo "Required files found"
 
-      - name: Run automated tests
-        run: npm test
+  test:
+    needs: verify-project
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Run Tests
+        run: |
+          npm install
+          npm test
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Deploy to EC2
+        uses: appleboy/scp-action@v0.1.7
+
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          source: "."
+          target: "/var/www/html"
