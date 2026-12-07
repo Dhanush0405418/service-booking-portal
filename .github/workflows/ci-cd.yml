@@ -25,9 +25,10 @@ jobs:
       - name: Run automated tests
         run: npm test
 
-
       - name: Setup Pages
         uses: actions/configure-pages@v5
+
+      
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
@@ -46,30 +47,17 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-      - name: Deploy over SSH
-        uses: appleboy/ssh-action@v1.2.0
+      - name: Configure AWS Credentials
+        uses: appleboy/scp-ction@v0.1.7
         with:
           host: ${{ secrets.EC2_HOST }}
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
-          script: |
-            set -euo pipefail
-            export PATH="/usr/local/bin:/usr/bin:/bin:$PATH"
-            export NVM_DIR="$HOME/.nvm"
-            if [ -s "$NVM_DIR/nvm.sh" ]; then
-              . "$NVM_DIR/nvm.sh"
-              nvm use --delete-prefix default 2>/dev/null || nvm use default 2>/dev/null || true
-            fi
-
-            mkdir -p /opt/app
-            cd /opt/app
-            if [ ! -d .git ]; then
-              git clone -b newbranch "https://github.com/Dhanush0405418/service-booking-portal.git" .
-            else
-              git fetch origin newbranch
-              git checkout newbranch
-              git reset --hard origin/newbranch
-            fi
+          source: "html/*"
+          strip_components: 1
+          target: "/var/www/html"
+          
+          
 
             which node npm pm2
             npm ci --omit=dev
