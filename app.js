@@ -182,7 +182,7 @@ bookingForm.addEventListener("submit", function (event) {
 
         try {
 
-            const updatedBookings = updateBooking
+            const updatedBookings = updateBooking(
                 bookings,
                 editingId,
                 formData
