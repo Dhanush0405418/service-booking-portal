@@ -5,7 +5,7 @@ const {
     generateBookingId,
     changeStatus,
     updateBooking
-} = window.BookingLogic;
+} = window.BookingLogic
 
 // DOM Elements
 const bookingForm = document.getElementById("bookingForm");
