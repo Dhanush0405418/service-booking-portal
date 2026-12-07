@@ -55,11 +55,4 @@ jobs:
           key: ${{ secrets.EC2_SSH_KEY }}
           source: "html/*"
           strip_components: 1
-          target: "/var/www/html"
-          
-          
-
-            which node npm pm2
-            npm ci --omit=dev
-            pm2 restart app || pm2 start npm --name "app" -- start
-            pm2 save
+          target: "/var/www/html/
