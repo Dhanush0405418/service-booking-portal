@@ -1,8 +1,12 @@
 data "aws_ami" "amazon_linux" {
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 
 >>>>>>> teammate2-terraform
+=======
+
+>>>>>>> origin/main
   most_recent = true
 
   owners = ["amazon"]
@@ -15,6 +19,7 @@ data "aws_ami" "amazon_linux" {
 
 resource "aws_instance" "booking_server" {
 <<<<<<< HEAD
+<<<<<<< HEAD
   ami                    = data.aws_ami.amazon_linux.id
   instance_type          = var.instance_type
   subnet_id              = aws_subnet.public_subnet.id
@@ -23,6 +28,8 @@ resource "aws_instance" "booking_server" {
 
   user_data = file("$terraform/user_data.sh)
 =======
+=======
+>>>>>>> origin/main
 
   ami                    = data.aws_ami.amazon_linux.id
   instance_type          = var.instance_type
@@ -35,11 +42,15 @@ resource "aws_instance" "booking_server" {
 
   key_name = var.key_name
 
+<<<<<<< HEAD
 >>>>>>> teammate2-terraform
+=======
+>>>>>>> origin/main
 
   tags = {
     Name = "booking-portal-server"
   }
+<<<<<<< HEAD
 <<<<<<< HEAD
 }
 
@@ -48,4 +59,6 @@ resource "aws_eip_association" "booking_eip" {
   public_ip   = "13.203.121.49"
 =======
 >>>>>>> teammate2-terraform
+=======
+>>>>>>> origin/main
 }

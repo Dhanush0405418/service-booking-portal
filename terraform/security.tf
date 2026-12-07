@@ -20,6 +20,7 @@ resource "aws_security_group" "booking_sg" {
   }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 ingress {
   from_port   = 8080
   to_port     = 8080
@@ -29,6 +30,8 @@ ingress {
 
 =======
 >>>>>>> teammate2-terraform
+=======
+>>>>>>> origin/main
   ingress {
     description = "HTTPS"
     from_port   = 443
